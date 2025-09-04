@@ -1,0 +1,955 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinese Fortune Analysis | Bazi Astrology Reading</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#D4AF37',
+                        accent: '#6366F1',
+                        neutral: {
+                            100: '#F5F7FA',
+                            200: '#E5E6EB',
+                            300: '#C9CDD4',
+                            400: '#86909C',
+                            500: '#4E5969',
+                            600: '#272E3B',
+                            700: '#1D2129',
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'elegant': '0 10px 30px -5px rgba(0, 0, 0, 0.1)',
+                        'card': '0 4px 20px rgba(0, 0, 0, 0.08)',
+                    }
+                },
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-gradient-elegant {
+                background: linear-gradient(135deg, #f5f7fa 0%, #e4eaf1 100%);
+            }
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter text-neutral-700 bg-neutral-100">
+    <!-- Navigation -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center">
+                        <i class="fa fa-compass text-primary text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-neutral-700">Destiny Compass</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-neutral-600 hover:text-primary transition-custom font-medium">Home</a>
+                    <a href="#about" class="text-neutral-600 hover:text-primary transition-custom font-medium">About Bazi</a>
+                    <a href="#reading" class="text-neutral-600 hover:text-primary transition-custom font-medium">Get Reading</a>
+                    <a href="#features" class="text-neutral-600 hover:text-primary transition-custom font-medium">Features</a>
+                    <a href="#faq" class="text-neutral-600 hover:text-primary transition-custom font-medium">FAQ</a>
+                </nav>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-neutral-600 hover:text-primary focus:outline-none">
+                        <i class="fa fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-neutral-200">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="#home" class="block text-neutral-600 hover:text-primary transition-custom font-medium py-2">Home</a>
+                <a href="#about" class="block text-neutral-600 hover:text-primary transition-custom font-medium py-2">About Bazi</a>
+                <a href="#reading" class="block text-neutral-600 hover:text-primary transition-custom font-medium py-2">Get Reading</a>
+                <a href="#features" class="block text-neutral-600 hover:text-primary transition-custom font-medium py-2">Features</a>
+                <a href="#faq" class="block text-neutral-600 hover:text-primary transition-custom font-medium py-2">FAQ</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="pt-32 pb-20 md:pt-40 md:pb-32 bg-gradient-elegant overflow-hidden relative">
+            <div class="absolute top-0 right-0 w-full h-full opacity-10">
+                <div class="absolute top-20 right-10 w-64 h-64 rounded-full bg-primary blur-3xl"></div>
+                <div class="absolute bottom-20 left-10 w-80 h-80 rounded-full bg-secondary blur-3xl"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                        <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-neutral-700 leading-tight mb-6">
+                            Discover Your <span class="text-primary">Life Path</span> with Bazi Analysis
+                        </h1>
+                        <p class="text-lg text-neutral-500 mb-8 max-w-lg">
+                            Unlock the ancient wisdom of Chinese astrology. Our Bazi reading reveals your destiny, personality traits, and life opportunities based on your birth details.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#reading" class="btn-primary bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-lg shadow-elegant hover:shadow-lg transition-custom text-center">
+                                Get Your Reading
+                            </a>
+                            <a href="#about" class="btn-secondary bg-white hover:bg-neutral-100 text-neutral-700 font-medium py-3 px-8 rounded-lg border border-neutral-200 shadow-sm hover:shadow transition-custom text-center">
+                                Learn More
+                            </a>
+                        </div>
+                        
+                        <div class="mt-10 flex items-center">
+                            <div class="flex -space-x-2">
+                                <img src="https://picsum.photos/id/64/100/100" alt="User avatar" class="w-10 h-10 rounded-full border-2 border-white">
+                                <img src="https://picsum.photos/id/65/100/100" alt="User avatar" class="w-10 h-10 rounded-full border-2 border-white">
+                                <img src="https://picsum.photos/id/66/100/100" alt="User avatar" class="w-10 h-10 rounded-full border-2 border-white">
+                            </div>
+                            <div class="ml-4">
+                                <div class="flex items-center text-yellow-500">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half-o"></i>
+                                    <span class="ml-2 text-neutral-600 font-medium">4.8/5</span>
+                                </div>
+                                <p class="text-sm text-neutral-500">From over 2,500 satisfied users</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/2 relative">
+                        <div class="relative z-10 rounded-2xl overflow-hidden shadow-elegant transform hover:scale-[1.02] transition-custom">
+                            <img src="https://picsum.photos/id/1068/800/600" alt="Fortune telling and destiny analysis" class="w-full h-auto">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end">
+                                <div class="p-6 text-white">
+                                    <p class="font-medium">Reveal your true potential</p>
+                                    <p class="text-sm opacity-90">
+</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-secondary/20 rounded-full blur-2xl z-0"></div>
+                        <div class="absolute -top-6 -right-6 w-32 h-32 bg-primary/20 rounded-full blur-2xl z-0"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Bazi Section -->
+        <section id="about" class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-neutral-700 mb-4">What is Bazi Astrology?</h2>
+                    <p class="text-lg text-neutral-500">Bazi, also known as Four Pillars of Destiny, is an ancient Chinese astrological system that analyzes a person's life based on their birth date and time.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-neutral-100 rounded-xl p-6 shadow-card hover:shadow-elegant transition-custom">
+                        <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-5">
+                            <i class="fa fa-history text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-neutral-700">Ancient Origins</h3>
+                        <p class="text-neutral-500">Developed over 2,000 years ago, Bazi is based on the principles of Yin and Yang, the five elements, and Chinese cosmology.</p>
+                    </div>
+                    
+                    <div class="bg-neutral-100 rounded-xl p-6 shadow-card hover:shadow-elegant transition-custom">
+                        <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-5">
+                            <i class="fa fa-calculator text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-neutral-700">Four Pillars</h3>
+                        <p class="text-neutral-500">The system uses four pillars (year, month, day, and hour) from your birth time, each consisting of a heavenly stem and earthly branch.</p>
+                    </div>
+                    
+                    <div class="bg-neutral-100 rounded-xl p-6 shadow-card hover:shadow-elegant transition-custom">
+                        <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-5">
+                            <i class="fa fa-lightbulb-o text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-neutral-700">Life Guidance</h3>
+                        <p class="text-neutral-500">Bazi analysis provides insights into your personality, strengths, challenges, career, relationships, and life opportunities.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-16 bg-gradient-to-r from-primary/5 to-accent/5 rounded-2xl p-8 md:p-12">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/2 mb-8 md:mb-0 md:pr-10">
+                            <h3 class="text-2xl font-bold text-neutral-700 mb-4">How Bazi Reading Works</h3>
+                            <p class="text-neutral-500 mb-6">Our advanced algorithm combines traditional Bazi principles with modern interpretation to provide you with accurate and relevant insights.</p>
+                            
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <div class="mt-1 mr-3 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                                        <i class="fa fa-check text-primary text-sm"></i>
+                                    </div>
+                                    <p>Enter your exact birth details&nbsp;</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="mt-1 mr-3 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                                        <i class="fa fa-check text-primary text-sm"></i>
+                                    </div>
+                                    <p>Our system calculates your unique Four Pillars of Destiny</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="mt-1 mr-3 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                                        <i class="fa fa-check text-primary text-sm"></i>
+                                    </div>
+                                    <p>Receive a comprehensive analysis of your life path and potential</p>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="md:w-1/2">
+                            <img src="https://picsum.photos/id/1070/600/400" alt="Bazi chart analysis" class="rounded-xl shadow-elegant w-full h-auto">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reading Form Section -->
+        <section id="reading" class="py-20 bg-neutral-100">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-neutral-700 mb-4">Get Your Bazi Reading</h2>
+                    <p class="text-lg text-neutral-500">Enter your birth details below to receive a comprehensive analysis of your destiny and life path.</p>
+                </div>
+                
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-white rounded-2xl shadow-elegant overflow-hidden">
+                        <div class="grid grid-cols-1 lg:grid-cols-5">
+                            <div class="lg:col-span-3 p-8">
+                                <form id="bazi-form" class="space-y-6">
+                                    <!-- Date of Birth (First Field with English locale) -->
+                                    <div>
+                                        <label for="birth-date" class="block text-sm font-medium text-neutral-700 mb-1">Date of Birth</label>
+                                        <input type="date" id="birth-date" name="birth-date" class="w-full px-4 py-3 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-custom" lang="en">
+                                    </div>
+                                    
+                                    <!-- Gender Selection (Second Field) -->
+                                    <div>
+                                        <label for="gender" class="block text-sm font-medium text-neutral-700 mb-1">Gender</label>
+                                        <select id="gender" name="gender" class="w-full px-4 py-3 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-custom">
+                                            <option value="" selected="" disabled="">Select your gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="flex items-start">
+                                            <input type="checkbox" class="mt-1 h-4 w-4 text-primary focus:ring-primary border-neutral-300 rounded">
+                                            <span class="ml-2 text-sm text-neutral-600">I understand that this reading is for informational purposes only and should not be used as a substitute for professional advice.</span>
+                                        </label>
+                                    </div>
+                                    
+                                    <button type="button" id="submit-reading" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-custom flex items-center justify-center">
+                                        <span>Generate My Bazi Reading</span>
+                                        <i class="fa fa-arrow-right ml-2"></i>
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <div class="lg:col-span-2 bg-primary p-8 text-white flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-2xl font-bold mb-4">What You'll Discover</h3>
+                                    <p class="text-white/80 mb-6">Your personalized Bazi reading will reveal valuable insights about your life journey.</p>
+                                    
+                                    <ul class="space-y-4">
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check-circle mt-1 mr-3 text-secondary"></i>
+                                            <span>Core personality traits and characteristics</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check-circle mt-1 mr-3 text-secondary"></i>
+                                            <span>Career paths that align with your destiny</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check-circle mt-1 mr-3 text-secondary"></i>
+                                            <span>Relationship patterns and compatibility</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check-circle mt-1 mr-3 text-secondary"></i>
+                                            <span>Major life opportunities and challenges</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check-circle mt-1 mr-3 text-secondary"></i>
+                                            <span>Timing of important life events</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="mt-8 pt-6 border-t border-white/20">
+                                    <div class="flex items-center">
+                                        <i class="fa fa-shield text-2xl mr-3 text-secondary"></i>
+                                        <div>
+                                            <h4 class="font-semibold">Your Information is Secure</h4>
+                                            <p class="text-sm text-white/80">We respect your privacy and do not store your data</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section (Initially Hidden) -->
+        <section id="results" class="py-20 bg-white hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-neutral-700 mb-4">Your Bazi Reading Results</h2>
+                    <p class="text-lg text-neutral-500">Based on the information you provided, here is your comprehensive Bazi analysis.</p>
+                </div>
+                
+                <div class="max-w-5xl mx-auto">
+                    <!-- Loading Indicator -->
+                    <div id="loading-indicator" class="py-20 text-center">
+                        <div class="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary mb-4"></div>
+                        <p class="text-lg text-neutral-600">Generating your personalized Bazi reading...</p>
+                        <p class="text-neutral-500 mt-2">This may take a few moments as we analyze your birth data</p>
+                    </div>
+                    
+                    <!-- Results Content (Hidden Initially) -->
+                    <div id="results-content" class="space-y-10 hidden">
+                        <!-- Personal Info Card -->
+                        <div class="bg-neutral-100 rounded-2xl p-6 shadow-card">
+                            <h3 class="text-xl font-semibold mb-4 text-neutral-700">Personal Information</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div>
+                                    <p class="text-sm text-neutral-500">Date of Birth</p>
+                                    <p id="result-dob" class="font-medium">January 1, 1990</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-neutral-500">Gender</p>
+                                    <p id="result-gender" class="font-medium">Male</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Four Pillars Chart -->
+                        <div class="bg-white rounded-2xl p-6 shadow-card border border-neutral-200">
+                            <h3 class="text-xl font-semibold mb-6 text-neutral-700">Your Four Pillars of Destiny</h3>
+                            <div class="flex flex-col md:flex-row justify-center gap-8 items-center mb-8">
+                                <div class="text-center">
+                                    <p class="text-sm text-neutral-500 mb-1">Year Pillar</p>
+                                    <div class="bg-primary/10 text-primary font-medium py-3 px-6 rounded-lg" id="year-pillar">Metal Rat</div>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-sm text-neutral-500 mb-1">Month Pillar</p>
+                                    <div class="bg-primary/10 text-primary font-medium py-3 px-6 rounded-lg" id="month-pillar">Water Ox</div>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-sm text-neutral-500 mb-1">Day Pillar</p>
+                                    <div class="bg-primary/10 text-primary font-medium py-3 px-6 rounded-lg" id="day-pillar">Wood Tiger</div>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-sm text-neutral-500 mb-1">Hour Pillar</p>
+                                    <div class="bg-primary/10 text-primary font-medium py-3 px-6 rounded-lg" id="hour-pillar">Fire Rabbit</div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-neutral-50 p-6 rounded-xl">
+                                <h4 class="font-medium text-neutral-700 mb-3">Five Elements Distribution</h4>
+                                <div class="h-64">
+                                    <canvas id="elements-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Personality Analysis -->
+                        <div class="bg-white rounded-2xl p-6 shadow-card border border-neutral-200">
+                            <h3 class="text-xl font-semibold mb-4 text-neutral-700">Personality Analysis</h3>
+                            <div id="personality-content" class="prose prose-lg text-neutral-700 max-w-none">
+                                <!-- Content will be inserted here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Career & Relationships -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-2xl p-6 shadow-card border border-neutral-200">
+                                <h3 class="text-xl font-semibold mb-4 text-neutral-700">Career Insights</h3>
+                                <div id="career-content" class="prose prose-lg text-neutral-700 max-w-none">
+                                    <!-- Content will be inserted here -->
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-2xl p-6 shadow-card border border-neutral-200">
+                                <h3 class="text-xl font-semibold mb-4 text-neutral-700">Relationship Dynamics</h3>
+                                <div id="relationship-content" class="prose prose-lg text-neutral-700 max-w-none">
+                                    <!-- Content will be inserted here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Life Opportunities -->
+                        <div class="bg-white rounded-2xl p-6 shadow-card border border-neutral-200">
+                            <h3 class="text-xl font-semibold mb-4 text-neutral-700">Key Life Opportunities</h3>
+                            <div id="opportunities-content" class="prose prose-lg text-neutral-700 max-w-none">
+                                <!-- Content will be inserted here -->
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button id="new-reading" class="bg-neutral-700 hover:bg-neutral-800 text-white font-medium py-3 px-8 rounded-lg shadow-md hover:shadow-lg transition-custom">
+                                Get Another Reading
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 bg-neutral-100">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-neutral-700 mb-4">Why Choose Our Bazi Reading</h2>
+                    <p class="text-lg text-neutral-500">Our platform combines ancient wisdom with modern technology to provide accurate and insightful readings.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl p-6 shadow-card hover:shadow-elegant transition-custom group">
+                        <div class="w-14 h-14 bg-primary/10 group-hover:bg-primary/20 rounded-lg flex items-center justify-center mb-5 transition-custom">
+                            <i class="fa fa-bolt text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-neutral-700">Instant Analysis</h3>
+                        <p class="text-neutral-500">Get your comprehensive Bazi reading immediately after submitting your birth details.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-card hover:shadow-elegant transition-custom group">
+                        <div class="w-14 h-14 bg-primary/10 group-hover:bg-primary/20 rounded-lg flex items-center justify-center mb-5 transition-custom">
+                            <i class="fa fa-check-circle text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-neutral-700">Accurate Calculations</h3>
+                        <p class="text-neutral-500">Our advanced algorithm ensures precise calculations based on traditional Bazi methodology.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-card hover:shadow-elegant transition-custom group">
+                        <div class="w-14 h-14 bg-primary/10 group-hover:bg-primary/20 rounded-lg flex items-center justify-center mb-5 transition-custom">
+                            <i class="fa fa-user text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-neutral-700">Personalized Insights</h3>
+                        <p class="text-neutral-500">Receive tailored advice and guidance based on your unique birth chart and life circumstances.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-card hover:shadow-elegant transition-custom group">
+                        <div class="w-14 h-14 bg-primary/10 group-hover:bg-primary/20 rounded-lg flex items-center justify-center mb-5 transition-custom">
+                            <i class="fa fa-lock text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-neutral-700">Privacy Protected</h3>
+                        <p class="text-neutral-500">Your personal information is never stored or shared, ensuring complete confidentiality.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-card hover:shadow-elegant transition-custom group">
+                        <div class="w-14 h-14 bg-primary/10 group-hover:bg-primary/20 rounded-lg flex items-center justify-center mb-5 transition-custom">
+                            <i class="fa fa-book text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-neutral-700">Easy to Understand</h3>
+                        <p class="text-neutral-500">Complex Bazi concepts are explained in clear, straightforward language for everyone to understand.</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-card hover:shadow-elegant transition-custom group">
+                        <div class="w-14 h-14 bg-primary/10 group-hover:bg-primary/20 rounded-lg flex items-center justify-center mb-5 transition-custom">
+                            <i class="fa fa-refresh text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-neutral-700">Regular Updates</h3>
+                        <p class="text-neutral-500">Come back for periodic updates on changing energies and upcoming opportunities in your life.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-16 bg-white rounded-2xl shadow-elegant overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2">
+                        <div class="p-8 md:p-12 flex flex-col justify-center">
+                            <h3 class="text-2xl font-bold text-neutral-700 mb-4">Ready to Discover Your Destiny?</h3>
+                            <p class="text-neutral-500 mb-6">Take the first step toward understanding your life path, strengths, and opportunities with a comprehensive Bazi reading.</p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-primary mt-1 mr-3"></i>
+                                    <span>Basic reading is free of charge</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-primary mt-1 mr-3"></i>
+                                    <span>Instant results delivered to you</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-primary mt-1 mr-3"></i>
+                                    <span>100% satisfaction guarantee</span>
+                                </li>
+                            </ul>
+                            <a href="#reading" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-lg shadow-md hover:shadow-lg transition-custom w-fit">
+                                Get Your Free Reading Now
+                            </a>
+                        </div>
+                        <div class="bg-neutral-100">
+                            <img src="https://picsum.photos/id/1062/800/600" alt="Discover your destiny" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-neutral-700 mb-4">What Our Users Say</h2>
+                    <p class="text-lg text-neutral-500">Hear from people who have gained valuable insights from their Bazi readings.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-neutral-100 rounded-xl p-6 shadow-card hover:shadow-elegant transition-custom">
+                        <div class="flex items-center text-yellow-500 mb-4">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                        </div>
+                        <p class="text-neutral-600 mb-6">"The Bazi reading was incredibly accurate and insightful. It helped me understand my career path better and make important decisions with more confidence."</p>
+                        <div class="flex items-center">
+                            <img src="https://picsum.photos/id/91/100/100" alt="User avatar" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="font-medium text-neutral-700">Sarah Johnson</p>
+                                <p class="text-sm text-neutral-500">Marketing Executive</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-neutral-100 rounded-xl p-6 shadow-card hover:shadow-elegant transition-custom">
+                        <div class="flex items-center text-yellow-500 mb-4">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                        </div>
+                        <p class="text-neutral-600 mb-6">"I was skeptical at first, but the reading provided such detailed analysis of my personality and life patterns. It's like someone who knows me well wrote it."</p>
+                        <div class="flex items-center">
+                            <img src="https://picsum.photos/id/92/100/100" alt="User avatar" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="font-medium text-neutral-700">Michael Chen</p>
+                                <p class="text-sm text-neutral-500">Software Developer</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-neutral-100 rounded-xl p-6 shadow-card hover:shadow-elegant transition-custom">
+                        <div class="flex items-center text-yellow-500 mb-4">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                        </div>
+                        <p class="text-neutral-600 mb-6">"The relationship insights were particularly helpful. Understanding my patterns has allowed me to improve my personal relationships significantly."</p>
+                        <div class="flex items-center">
+                            <img src="https://picsum.photos/id/93/100/100" alt="User avatar" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="font-medium text-neutral-700">Emma Rodriguez</p>
+                                <p class="text-sm text-neutral-500">Healthcare Professional</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20 bg-neutral-100">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-neutral-700 mb-4">Frequently Asked Questions</h2>
+                    <p class="text-lg text-neutral-500">Find answers to common questions about Bazi astrology and our reading service.</p>
+                </div>
+                
+                <div class="max-w-3xl mx-auto">
+                    <div class="space-y-4">
+                        <!-- FAQ Item 1 -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden">
+                            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                                <span class="font-semibold text-lg text-neutral-700">How accurate is a Bazi reading?</span>
+                                <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-6">
+                                <p class="text-neutral-500">The accuracy of a Bazi reading depends largely on the precision of the birth details provided, especially the exact time of birth. When accurate information is provided, Bazi readings are known for their remarkable insights into personality traits, life patterns, and potential opportunities. Our system uses traditional methodologies combined with modern algorithms to ensure the highest possible accuracy.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 2 -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden">
+                            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                                <span class="font-semibold text-lg text-neutral-700">What if I don't know my exact birth time?</span>
+                                <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-6">
+                                <p class="text-neutral-500">While the exact birth time is ideal for a complete reading, we can still provide a meaningful analysis using just your birth date. The hour pillar will be missing from your Four Pillars, which means some details related to your later years and specific daily energies may not be as precise. If possible, we recommend consulting your birth certificate or asking family members for your approximate birth time.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 3 -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden">
+                            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                                <span class="font-semibold text-lg text-neutral-700">How often should I get a Bazi reading?</span>
+                                <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-6">
+                                <p class="text-neutral-500">Your core Bazi chart remains constant throughout your life, as it's based on your birth details. However, we recommend getting an updated reading annually, as the流年 (annual luck) changes each year, bringing new energies and opportunities. Many people also choose to get readings before major life decisions, such as career changes, relocations, or starting a family.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 4 -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden">
+                            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                                <span class="font-semibold text-lg text-neutral-700">Is Bazi compatible with Western astrology?</span>
+                                <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-6">
+                                <p class="text-neutral-500">Bazi and Western astrology come from different cultural traditions but can complement each other. While Western astrology focuses more on the positions of celestial bodies at birth, Bazi emphasizes the interaction of the five elements (wood, fire, earth, metal, water) and Yin-Yang energies. Many people find value in both systems, using them to gain a more comprehensive understanding of themselves and their life path.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Item 5 -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden">
+                            <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                                <span class="font-semibold text-lg text-neutral-700">How is my personal information used?</span>
+                                <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-6">
+                                <p class="text-neutral-500">Your personal information is used solely to generate your Bazi reading and is not stored or shared with any third parties. We take privacy very seriously and use secure encryption for all data transmission. Once you receive your reading, your birth details are immediately removed from our system. We do not require any payment information for basic readings, so you can feel confident about your privacy.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-primary relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10">
+                <div class="absolute top-0 left-0 w-full h-full bg-[url('https://picsum.photos/id/1048/1200/800')] bg-cover bg-center"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="max-w-3xl mx-auto text-center text-white">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-6">Discover Your Life's Potential Today</h2>
+                    <p class="text-xl text-white/80 mb-8">Unlock the ancient wisdom of Bazi astrology and gain valuable insights into your destiny, relationships, and career path.</p>
+                    <a href="#reading" class="inline-block bg-white text-primary hover:bg-neutral-100 font-medium py-3 px-8 rounded-lg shadow-elegant hover:shadow-lg transition-custom">
+                        Get Your Free Bazi Reading
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-700 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <i class="fa fa-compass text-secondary text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">Destiny Compass</span>
+                    </div>
+                    <p class="text-neutral-300 mb-6">Providing accurate Bazi readings based on ancient Chinese astrology to help you navigate your life's journey.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-neutral-300 hover:text-secondary transition-custom">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-neutral-300 hover:text-secondary transition-custom">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-neutral-300 hover:text-secondary transition-custom">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-neutral-300 hover:text-secondary transition-custom">
+                            <i class="fa fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-neutral-300 hover:text-secondary transition-custom">Home</a></li>
+                        <li><a href="#about" class="text-neutral-300 hover:text-secondary transition-custom">About Bazi</a></li>
+                        <li><a href="#reading" class="text-neutral-300 hover:text-secondary transition-custom">Get Reading</a></li>
+                        <li><a href="#features" class="text-neutral-300 hover:text-secondary transition-custom">Features</a></li>
+                        <li><a href="#faq" class="text-neutral-300 hover:text-secondary transition-custom">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Resources</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-neutral-300 hover:text-secondary transition-custom">Bazi Basics</a></li>
+                        <li><a href="#" class="text-neutral-300 hover:text-secondary transition-custom">Five Elements Guide</a></li>
+                        <li><a href="#" class="text-neutral-300 hover:text-secondary transition-custom">Chinese Zodiac</a></li>
+                        <li><a href="#" class="text-neutral-300 hover:text-secondary transition-custom">Astrology Terms</a></li>
+                        <li><a href="#" class="text-neutral-300 hover:text-secondary transition-custom">Birth Chart Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Contact Us</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope mt-1 mr-3 text-secondary"></i>
+                            <span class="text-neutral-300">support@destinycompass.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-phone mt-1 mr-3 text-secondary"></i>
+                            <span class="text-neutral-300">+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-secondary"></i>
+                            <span class="text-neutral-300">123 Destiny Lane, New York, NY 10001</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-neutral-600 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-neutral-400 text-sm mb-4 md:mb-0">© 2023 Destiny Compass. All rights reserved.</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-neutral-400 hover:text-secondary text-sm transition-custom">Privacy Policy</a>
+                        <a href="#" class="text-neutral-400 hover:text-secondary text-sm transition-custom">Terms of Service</a>
+                        <a href="#" class="text-neutral-400 hover:text-secondary text-sm transition-custom">Disclaimer</a>
+                    </div>
+                </div>
+                <p class="text-neutral-500 text-xs mt-4 text-center">Disclaimer: This service is for entertainment purposes only and should not be used as a substitute for professional advice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2', 'shadow');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // FAQ accordions
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-45');
+                
+                // Close other FAQs
+                faqToggles.forEach(otherToggle => {
+                    if (otherToggle !== toggle) {
+                        otherToggle.nextElementSibling.classList.add('hidden');
+                        otherToggle.querySelector('i').classList.remove('rotate-45');
+                    }
+                });
+            });
+        });
+        
+        // Bazi reading form submission
+        const submitReading = document.getElementById('submit-reading');
+        const readingSection = document.getElementById('reading');
+        const resultsSection = document.getElementById('results');
+        const loadingIndicator = document.getElementById('loading-indicator');
+        const resultsContent = document.getElementById('results-content');
+        const newReadingBtn = document.getElementById('new-reading');
+        
+        submitReading.addEventListener('click', () => {
+            // Validate form fields
+            const birthDate = document.getElementById('birth-date').value;
+            const gender = document.getElementById('gender').value;
+            const agreement = document.querySelector('input[type="checkbox"]').checked;
+            
+            if (!birthDate || !gender || !agreement) {
+                alert('Please fill in all required fields and agree to the terms.');
+                return;
+            }
+            
+            // Scroll to results section
+            resultsSection.classList.remove('hidden');
+            window.scrollTo({
+                top: resultsSection.offsetTop - 80,
+                behavior: 'smooth'
+            });
+            
+            // Show loading indicator
+            loadingIndicator.classList.remove('hidden');
+            resultsContent.classList.add('hidden');
+            
+            // Update result personal info
+            // Format birth date in English locale
+            if (birthDate) {
+                const date = new Date(birthDate);
+                document.getElementById('result-dob').textContent = date.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            }
+            
+            // Set gender
+            document.getElementById('result-gender').textContent = gender.charAt(0).toUpperCase() + gender.slice(1);
+            
+            // Simulate API call with timeout
+            setTimeout(() => {
+                // Hide loading indicator and show results
+                loadingIndicator.classList.add('hidden');
+                resultsContent.classList.remove('hidden');
+                
+                // Call function to generate and display results
+                generateResults();
+            }, 3000);
+        });
+        
+        // New reading button
+        newReadingBtn.addEventListener('click', () => {
+            // Reset form
+            document.getElementById('bazi-form').reset();
+            
+            // Hide results and scroll to reading section
+            resultsSection.classList.add('hidden');
+            window.scrollTo({
+                top: readingSection.offsetTop - 80,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Generate and display results
+        function generateResults() {
+            // Sample personality content
+            const personalityContent = `
+                <p>Your Bazi chart reveals a dynamic personality with a strong balance of Fire and Earth elements. This combination gives you a natural ability to inspire others while maintaining practicality in your approach to life.</p>
+                <p>You are inherently creative and possess strong leadership qualities, often finding yourself in positions where others look to you for guidance. Your Wood element adds a compassionate side to your nature, making you attentive to the needs of those around you.</p>
+                <p>One of your greatest strengths is your resilience. When faced with challenges, you have an innate ability to adapt and find solutions, often turning obstacles into opportunities for growth.</p>
+            `;
+            
+            // Sample career content
+            const careerContent = `
+                <p>Your chart indicates a natural inclination toward careers that allow you to utilize both your creative talents and practical mindset. Fields related to management, education, and creative industries would be particularly fulfilling.</p>
+                <p>You thrive in environments that offer variety and opportunities for growth. Routine work may leave you feeling unfulfilled, as you have a need for continuous learning and new challenges.</p>
+                <p>The current period shows favorable energies for career advancement, particularly if you're willing to take calculated risks. Your Metal element suggests that you have the discipline and strategic thinking necessary to achieve long-term professional goals.</p>
+            `;
+            
+            // Sample relationship content
+            const relationshipContent = `
+                <p>In relationships, you value honesty and loyalty above all else. Your chart shows a balanced approach to partnerships, with a healthy give-and-take dynamic that allows relationships to thrive.</p>
+                <p>You have a natural ability to understand others' perspectives, which helps in resolving conflicts and maintaining harmony. However, you also know when to set boundaries, preventing others from taking advantage of your kindness.</p>
+                <p>Compatibility analysis suggests you work well with individuals who have strong Water elements in their charts, as they complement your Fire energy with their calm, intuitive nature.</p>
+            `;
+            
+            // Sample opportunities content
+            const opportunitiesContent = `
+                <p>The next 2-3 years present significant opportunities for personal and professional growth. Your chart shows a particularly favorable period for educational pursuits or career advancement around the age of 35.</p>
+                <p>Travel and new experiences are highlighted as potential sources of growth and机遇 (opportunity). Exploring different cultures or environments could bring unexpected benefits and insights.</p>
+                <p>Financial opportunities are likely to present themselves through collaborative ventures rather than solo efforts. Partnerships formed in the next year could lead to long-term prosperity.</p>
+                <p>Be mindful of periods where Metal energy is dominant, as these may bring increased pressure and responsibilities. These challenges, however, will ultimately strengthen your character and lead to greater resilience.</p>
+            `;
+            
+            // Insert content into results sections
+            document.getElementById('personality-content').innerHTML = personalityContent;
+            document.getElementById('career-content').innerHTML = careerContent;
+            document.getElementById('relationship-content').innerHTML = relationshipContent;
+            document.getElementById('opportunities-content').innerHTML = opportunitiesContent;
+            
+            // Create five elements chart
+            const ctx = document.getElementById('elements-chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Wood', 'Fire', 'Earth', 'Metal', 'Water'],
+                    datasets: [{
+                        data: [25, 30, 15, 10, 20],
+                        backgroundColor: [
+                            '#4CAF50', // Wood - green
+                            '#FF5722', // Fire - orange
+                            '#9E9E9E', // Earth - gray
+                            '#FFC107', // Metal - yellow
+                            '#2196F3'  // Water - blue
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+
+
+</body></html>
